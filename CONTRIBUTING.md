@@ -11,7 +11,7 @@ pnpm test         # verify everything works
 
 You'll need:
 
-- **Node 26.15.1**, the version `mise.toml` pins and CI runs
+- **Node 26.15.1**, the version `mise.toml` pins
 - **pnpm 11.25.0** (the `packageManager` field pins it)
 
 pnpm is the only package manager for working on this repository. The published
@@ -30,7 +30,8 @@ tests/               # vitest test suite
 - TypeScript everywhere. No plain `.js` files.
 - One export entry point via `src/index.ts`. Don't deep-import internals.
 - Tests live in `tests/`, named `*.test.ts`.
-- Run `pnpm format` before committing. CI checks formatting.
+- Run `pnpm format` before committing. `pnpm format:check` fails on a file
+  prettier would change.
 
 ## Verifying changes
 
@@ -43,11 +44,13 @@ pnpm format:check   # prettier
 pnpm build          # ensure tsup + publint pass
 ```
 
-CI runs the same set on every PR.
+GitHub Actions is off for this repository, so a maintainer runs the same set
+before a PR merges.
 
 ## Branches
 
-Two permanent branches, both merge-only:
+Two permanent branches. Both take merge commits only, never a squash or a
+rebase merge.
 
 - **`dev`** is integration and always deployable to staging. Every change starts
   here: branch off `dev`, open a PR back into `dev`.
@@ -69,14 +72,19 @@ We use Conventional Commits:
 - `chore: bump dependencies`
 - `docs: update README example`
 
-One logical change per commit. Squash before merging if a PR has noise.
+One logical change per commit. Tidy a noisy branch before review, because
+the PR lands as a merge commit with every commit on it.
 
 ## Releases
 
-Releases are cut from `main` after the changelog section is moved out of
-`[Unreleased]` and the version is bumped in `package.json`. Tag the commit
-`v<version>` and push. CI handles the npm publish.
+Maintainers cut releases:
+
+1. A release PR carries `dev` into `main`. It moves the changelog section out of
+   `[Unreleased]` and bumps the version in `package.json`.
+2. The merge commit on `main` gets an annotated `v<version>` tag.
+3. A maintainer publishes the package to npm from that tag by hand.
 
 ## Questions
 
-Open an issue with the `question` label, or reach out in the LyEve Discord.
+Open an issue. The form offers a bug report and a feature request, and either
+one reaches the maintainers.
