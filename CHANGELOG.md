@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `listContent` and `getContent` take `{ locale }` as a last argument. When the localization plugin is on, the rows are served in that language and each carries `resolved_locale`.
-- The same options take `fields`, `populate` and `depth`, and `listContent`'s take `filters` (`GatewayListOptions`). `fields` keeps only the named fields of each row, `populate` serves relations as the records they point at, `depth` populates every relation to that many levels, and `filters` keeps the rows whose fields equal the given values. They take effect with the gRPC plugin's next release, whose gateway reads them, and an earlier gateway ignores all four.
+- The same options take `fields`, `populate` and `depth`, and `listContent`'s take `filters` (`GatewayListOptions`). `fields` keeps only the named fields of each row, `populate` serves relations as the records they point at, `depth` populates every relation to that many levels, and `filters` keeps the rows whose fields equal the given values. They take effect from engine v0.61.0 on, whose gateway reads them, and an earlier gateway ignores all four.
 
 ### Changed
 
@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - `listSchemas`, `listContent`, `getContent`, `createContent` and `updateContent` returned the gateway's wrapper (`{"schemas": [...]}`, `{"items": [...]}` or `{"item": {...}}`) typed as the value inside it. They now return that value, so code that read the wrapper, such as `(await listSchemas(client) as any).schemas`, reads the result directly.
   - `getSchema` returned the right object typed as a `Schema`, whose `display_name` and `fields` the gateway never sends.
   - `deleteContent` resolves to `undefined`, as its type said, rather than to the gateway's `{"deleted": id}`.
-- `limit` and `offset` on `listContent` take effect with the gRPC plugin's next release, whose gateway reads them. An earlier gateway drops both and serves the first 50 rows.
+- `limit` and `offset` on `listContent` take effect from engine v0.61.0 on, whose gateway reads them. An earlier gateway drops both and serves the first 50 rows.
 
 ## [0.2.5] - 2026-10-22
 
